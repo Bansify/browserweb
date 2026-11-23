@@ -8,12 +8,13 @@ import {
   downloadUrlFor,
   fetchLatestRelease
 } from './lib/release.js'
+import LegalPage, { legalPath } from './pages/Legal.jsx'
 
 const NAV = [
-  { href: '#features', label: 'Features' },
-  { href: '#platforms', label: 'Platforms' },
-  { href: '#downloads', label: 'Downloads' },
-  { href: '#faq', label: 'FAQ' }
+  { href: '/#features', label: 'Features' },
+  { href: '/#platforms', label: 'Platforms' },
+  { href: '/#downloads', label: 'Downloads' },
+  { href: '/#faq', label: 'FAQ' }
 ]
 
 const FEATURES = [
@@ -516,7 +517,7 @@ function Footer({ release }) {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div>
-          <a className="brand" href="#top">
+          <a className="brand" href="/">
             <img src="/icon-192.png" alt="" width="32" height="32" />
             <span>Bansify Browser</span>
           </a>
@@ -534,6 +535,8 @@ function Footer({ release }) {
           <a href="https://bansify.com" target="_blank" rel="noopener">
             bansify.com
           </a>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
         </div>
       </div>
     </footer>
@@ -543,6 +546,19 @@ function Footer({ release }) {
 export default function App() {
   const { release, status } = useRelease()
   const platform = useMemo(() => detectPlatform(), [])
+  const path = legalPath(window.location.pathname)
+
+  if (path) {
+    return (
+      <>
+        <Header release={release} />
+        <main>
+          <LegalPage path={path} />
+        </main>
+        <Footer release={release} />
+      </>
+    )
+  }
 
   return (
     <>
