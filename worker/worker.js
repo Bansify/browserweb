@@ -9,6 +9,7 @@
  * Backup stores a full snapshot of one kind at a time, chunked because D1 caps a row at 1 MB.
  */
 
+// Build check: proves a push to worker/ rebuilds and redeploys this worker.
 const USERINFO = 'https://accounts.bansify.com/api/oauth/userinfo';
 const CHUNK_BYTES = 200 * 1024;
 const MAX_BACKUP_BYTES = 8 * 1024 * 1024;
