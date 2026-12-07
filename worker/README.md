@@ -52,3 +52,7 @@ manual deploy is the only path, and the source must stay in the repository — w
 
 `worker/migrations/0001_backups.sql` creates `backups`, `backup_meta` and an index. Applied to the
 `browser` D1 database on 2026-12-06.
+
+## Deploy check
+
+This line exists to verify that a push to `main` rebuilds the worker through Workers Builds.
