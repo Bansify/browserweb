@@ -56,3 +56,18 @@ manual deploy is the only path, and the source must stay in the repository — w
 ## Deploy check
 
 This line exists to verify that a push to `main` rebuilds the worker through Workers Builds.
+
+## Workers Builds settings
+
+The worker is built by Cloudflare from this folder, so these settings matter:
+
+| Field | Value |
+|---|---|
+| Repository | `Bansify/browserweb` |
+| Branch | `main` |
+| Root directory | `worker` |
+| Build command | `npm install` |
+| Deploy command | `npx wrangler deploy` |
+
+If the root directory is left at the repository root, the build fails with
+`Could not find wrangler.toml`, because `wrangler.toml` lives here in `worker/`.
