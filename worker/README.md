@@ -1,10 +1,10 @@
-# browser worker — sync and backup API
+# browser worker - sync and backup API
 
 Live at `https://api.browser.bansify.com`, D1 binding `DB`, database `browser`.
 
 This folder lives here, in `browserweb`, because this repository owns everything the browser
 publishes on the web: the site in `public/` and this worker. The Android app repository
-(`Bansify/browser`) must not carry worker code — it is the client, not the server.
+(`Bansify/browser`) must not carry worker code - it is the client, not the server.
 
 ## Endpoints
 
@@ -46,7 +46,7 @@ Once Workers Builds is connected for the `browser` worker, a push to `main` depl
 this command is no longer needed.
 
 That is the documented exception in `AGENTS.md` rule 1: until Workers Builds is wired up, a
-manual deploy is the only path, and the source must stay in the repository — which it does.
+manual deploy is the only path, and the source must stay in the repository - which it does.
 
 ## Migration
 
